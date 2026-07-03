@@ -1,0 +1,28 @@
+{
+  "name": "distributed-api-metering-engine",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Multi-tenant usage metering, quota, billing, and tamper-evident audit pipeline",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "check": "bash scripts/ci-check.sh",
+    "smoke:local": "node --env-file=.env scripts/local-integration-smoke.js",
+    "assert:integrity": "node --env-file=.env scripts/assert-integrity.js",
+    "benchmark:report": "node --env-file=.env scripts/benchmark-report.js",
+    "simulate": "node scripts/simulate-load.js",
+    "seed": "node --env-file=.env scripts/seed.js --keys-out .local/seed-keys.json",
+    "metrics:capture": "node --env-file=.env scripts/capture-resume-metrics.js",
+    "warmup": "node --env-file=.env scripts/warmup.js",
+    "ready": "services/admin-api/node_modules/.bin/tsx scripts/project-readiness.ts",
+    "ready:quick": "services/admin-api/node_modules/.bin/tsx scripts/project-readiness.ts --quick",
+    "ready:live": "services/admin-api/node_modules/.bin/tsx scripts/project-readiness.ts --live",
+    "ready:benchmark": "services/admin-api/node_modules/.bin/tsx scripts/project-readiness.ts --live --benchmark",
+    "benchmark:advanced": "services/admin-api/node_modules/.bin/tsx scripts/advanced-benchmark.ts"
+  },
+  "dependencies": {
+    "dotenv": "^17.4.2",
+    "pg": "^8.20.0"
+  }
+}

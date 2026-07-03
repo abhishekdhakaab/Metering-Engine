@@ -1,0 +1,34 @@
+# Local configuration and credentials
+.env
+.env.*
+!.env.example
+.local/
+*.pem
+*.key
+*credentials*.json
+
+# Dependencies and generated builds
+node_modules/
+dist/
+coverage/
+*.tsbuildinfo
+/verifier/verifier
+/verifier/metering-verifier
+
+# Runtime data and logs
+*.log
+*.rdb
+*.pid
+
+# Editor and operating-system files
+.DS_Store
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# Language caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
